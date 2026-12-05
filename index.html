@@ -150,6 +150,10 @@
 
     <script>
       var canvas = document.querySelector("#unity-canvas");
+            if (window.matchMedia("(pointer: coarse), (hover: none)").matches) {
+        HTMLCanvasElement.prototype.requestPointerLock = function() { return Promise.resolve(); };
+        document.exitPointerLock = function() {};
+      }
       var buildUrl = "Build";
       var loaderUrl = buildUrl + "/web_sb.loader.js";
       document.querySelector("#unity-loading-bar").style.display = "block";
