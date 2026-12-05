@@ -190,12 +190,24 @@
       });
 
       (function(){
-        function sendKey(type, key, code, keyCode) {
-          const ev = new KeyboardEvent(type, { key, code, keyCode, which: keyCode, bubbles: true, cancelable: true });
-          Object.defineProperty(ev, 'keyCode', { value: keyCode });
-          Object.defineProperty(ev, 'which', { value: keyCode });
-          document.dispatchEvent(ev);
+                function sendKey(type, key, code, keyCode) {
+          if (canvas && document.activeElement !== canvas) canvas.focus();
+          const ev = new KeyboardEvent(type, {
+            key: key,
+            code: code,
+            keyCode: keyCode,
+            which: keyCode,
+            charCode: type === 'keypress' ? keyCode : 0,
+            bubbles: true,
+            cancelable: true,
+            composed: true,
+            view: window
+          });
+          Object.defineProperty(ev, 'keyCode', { get: () => keyCode });
+          Object.defineProperty(ev, 'which', { get: () => keyCode });
+          Object.defineProperty(ev, 'code', { get: () => code });
           window.dispatchEvent(ev);
+          document.dispatchEvent(ev);
           if (canvas) canvas.dispatchEvent(ev);
         }
 
